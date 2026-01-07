@@ -1,0 +1,61 @@
+.reg-ctn{
+    height: 500px;
+    width: 350px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    background-color: beige;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+.lg-ctn{
+    height: 500px;
+    width: 350px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    background-color: beige;
+    margin: 10px;
+    border-radius: 10px;
+
+
+}
+
+body{
+    background-color: brown;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    top: 150px;
+    
+}
+
+.Login{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input{
+    width:250px;
+    height:30px;
+    background-color: burlywood;
+    border: 2px solid black;
+    border-radius: 5px;
+}
+
+button{
+        width:250px;
+    height:35px;
+    background-color: burlywood;
+    border: 2px solid black;
+    border-radius: 5px;
+
+}
+.footer{
+    position: relative;
+    left: 25px;
+}
