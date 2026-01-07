@@ -14,7 +14,6 @@ export const counterSlice = createSlice({
           pass.includes(password)
         })
 
-      addUser:(state,action)=>{
         state.username+=
 }
     }
