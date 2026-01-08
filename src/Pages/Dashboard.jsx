@@ -1,11 +1,15 @@
 import { Box, Button, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { logout } from "../Features/AuthSlice";
 
-function Dashboard({ setIsLoggedIn }) {
+function Dashboard() {
   const navigate = useNavigate();
-
+  const dispatch = useDispatch();
+   const user = useSelector((state) => state.auth.user);
+   console.log(user);
   const handleLogout = () => {
-    setIsLoggedIn(false);
+     dispatch(logout()); 
     navigate("/");
   };
 

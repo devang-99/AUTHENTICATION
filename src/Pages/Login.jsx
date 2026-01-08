@@ -2,14 +2,36 @@ import { Link,  } from "react-router-dom";
 import { useForm } from 'react-hook-form';
 import { TextField } from "@mui/material";
 import Button from '@mui/material/Button';
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 function Login() {
-  // const navigate = useNavigate();
-
+  const navigate = useNavigate();
+   const users = useSelector((state) => state.auth.users);
   const { register, handleSubmit, formState: { errors } } = useForm();
   const onSubmit = (data) => {
-    console.log('Form submitted successfully!', data);
+    console.log(data)
+    // const storedUsers=JSON.parse(localStorage.getItem("users") || [])
+    
+
+    // console.log(storedUsers)
+    /*const userExist=storedUsers.find((user)=>
+    user.username===data.username || user.email===data.email && user.password===data.password)*/
+     const userExist = users.find(
+      (user) =>
+        user.username === data.username &&
+        user.password === data.password
+    );
+     if(userExist){
+    alert("Login Successful")
+      navigate("/dashboard");
+  }
+  else{
+    alert("Enter credentials again")
+  }
   };
+
+ 
 
   // const handleLogin = (e) => {
   //   e.preventDefault();
