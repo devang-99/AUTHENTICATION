@@ -3,9 +3,11 @@ import { useForm } from 'react-hook-form';
 import { TextField } from "@mui/material";
 import Button from '@mui/material/Button';
 import { useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { login } from "../redux/AuthSlice";
 
 function Login() {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
    const users = useSelector((state) => state.auth.users);
   const { register, handleSubmit, formState: { errors } } = useForm();
@@ -24,7 +26,8 @@ function Login() {
     );
      if(userExist){
     alert("Login Successful")
-      navigate("/dashboard");
+    dispatch(login(userExist));
+      navigate("/");
   }
   else{
     alert("Enter credentials again")

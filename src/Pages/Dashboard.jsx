@@ -1,7 +1,7 @@
 import { Box, Button, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { logout } from "../Features/AuthSlice";
+import { logout } from "../redux/AuthSlice";
 
 function Dashboard() {
   const navigate = useNavigate();
